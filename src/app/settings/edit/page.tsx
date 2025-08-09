@@ -1,9 +1,7 @@
 "use client";
 
 import {
-  Box,
   Container,
-  Typography,
   IconButton,
   Button,
   Select,
@@ -11,20 +9,20 @@ import {
   FormControl,
   InputLabel,
   Paper,
-  Stack,
 } from "@mui/material";
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import styles from "./page.module.css";
 
 type Major = { name: string; grade: string };
 type Profile = { majors: Major[]; appVersion: string };
 
 const STORAGE_KEY = "userProfile";
 
-// 순천향대학교 학과 목록
+// 순천향대학교 학과 (정보보호학과로 정정됨)
 const DEPARTMENT_LIST = [
   "AI빅데이터학과","IT금융경영학과","간호학과","건축학과","경영학과","경제금융학과","경찰행정학과",
   "공연영상학과","관광경영학과","국제통상학과","글로벌문화산업학과","기계공학과","나노화학공학과",
@@ -39,10 +37,10 @@ const DEPARTMENT_LIST = [
   "한국문화콘텐츠학과","행정학과","화학과","환경보건학과","회계학과",
 ];
 
-// ✅ 학년 목록(요청대로 1~4학년만)
+// 학년(요청대로 1~4학년만)
 const GRADE_LIST = ["1학년", "2학년", "3학년", "4학년"];
 
-// ✅ 정렬 함수: 학과(가나다, 한글 locale) → 학년(1→4)
+// 가나다+학년(1→4) 정렬
 const gradeRank: Record<string, number> = { "1학년": 1, "2학년": 2, "3학년": 3, "4학년": 4 };
 const sortMajors = (arr: Major[]) =>
   [...arr].sort(
@@ -62,7 +60,6 @@ export default function EditUserInfoPage() {
     appVersion: "11.1.1",
   });
 
-  // 초기 로드: localStorage → 상태 반영
   useEffect(() => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -92,61 +89,47 @@ export default function EditUserInfoPage() {
   };
 
   const addRow = () =>
-    setProfile((prev) => ({
-      ...prev,
-      majors: [...prev.majors, { name: "", grade: "" }],
-    }));
+    setProfile((prev) => ({ ...prev, majors: [...prev.majors, { name: "", grade: "" }] }));
 
   const removeRow = (idx: number) =>
-    setProfile((prev) => ({
-      ...prev,
-      majors: prev.majors.filter((_, i) => i !== idx),
-    }));
+    setProfile((prev) => ({ ...prev, majors: prev.majors.filter((_, i) => i !== idx) }));
 
-  // ✅ 저장: 공백 정리 → 정렬 → 저장 → /settings
   const onSave = () => {
     const cleaned = profile.majors
       .map((m) => ({ name: m.name.trim(), grade: m.grade.trim() }))
       .filter((m) => m.name && m.grade);
 
-    const sorted = sortMajors(cleaned);
-
-    const next: Profile = { ...profile, majors: sorted };
+    const next: Profile = { ...profile, majors: sortMajors(cleaned) };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
     router.push("/settings");
   };
 
   return (
-    <Container maxWidth="sm" sx={{ py: 2, pb: 10 }}>
+    <Container maxWidth="sm" className={styles.container}>
       {/* 헤더 */}
-      <Box display="flex" alignItems="center" gap={1} mb={2}>
-        <IconButton size="small" onClick={() => router.back()}>
+      <div className={styles.header}>
+        <IconButton size="small" onClick={() => router.back()} className={styles.backBtn}>
           <ArrowBackIosNewRoundedIcon fontSize="small" />
         </IconButton>
-        <Typography variant="h6" component="h1">
-          사용자 정보 수정
-        </Typography>
-      </Box>
+        <h1 className={styles.title}>사용자 정보 수정</h1>
+      </div>
 
-      <Stack spacing={1.5}>
+      {/* 행 리스트 */}
+      <div className={styles.rows}>
         {profile.majors.map((m, idx) => (
-          <Paper
-            key={`row-${idx}`}
-            variant="outlined"
-            sx={{ p: 1, display: "flex", gap: 1, alignItems: "center" }}
-          >
+          <Paper key={`row-${idx}`} className={styles.row} variant="outlined">
             {/* 학과(좌) */}
-            <FormControl size="small" sx={{ flex: 2 }}>
-              <InputLabel sx={{ fontSize: "0.95rem" }}>학과</InputLabel>
+            <FormControl size="small" className={styles.formMajor}>
+              <InputLabel className={styles.inputLabel}>학과</InputLabel>
               <Select
                 value={m.name}
                 label="학과"
                 onChange={(e) => updateMajorName(idx, e.target.value)}
-                MenuProps={{ PaperProps: { style: { maxHeight: 320 } } }}
-                sx={{ fontSize: "1rem", fontWeight: 500 }}
+                className={styles.select}
+                MenuProps={{ PaperProps: { className: styles.menuPaper } }}
               >
                 {DEPARTMENT_LIST.map((dept) => (
-                  <MenuItem key={dept} value={dept} sx={{ fontSize: "0.95rem" }}>
+                  <MenuItem key={dept} value={dept} className={styles.menuItem}>
                     {dept}
                   </MenuItem>
                 ))}
@@ -154,16 +137,16 @@ export default function EditUserInfoPage() {
             </FormControl>
 
             {/* 학년(우) */}
-            <FormControl size="small" sx={{ flex: 1 }}>
-              <InputLabel sx={{ fontSize: "0.95rem" }}>학년</InputLabel>
+            <FormControl size="small" className={styles.formGrade}>
+              <InputLabel className={styles.inputLabel}>학년</InputLabel>
               <Select
                 value={m.grade}
                 label="학년"
                 onChange={(e) => updateMajorGrade(idx, e.target.value)}
-                sx={{ fontSize: "1rem", fontWeight: 600 }}
+                className={styles.select}
               >
                 {GRADE_LIST.map((g) => (
-                  <MenuItem key={g} value={g} sx={{ fontSize: "0.95rem" }}>
+                  <MenuItem key={g} value={g} className={styles.menuItemBold}>
                     {g}
                   </MenuItem>
                 ))}
@@ -173,9 +156,9 @@ export default function EditUserInfoPage() {
             <IconButton
               aria-label="row-delete"
               onClick={() => removeRow(idx)}
+              className={styles.deleteBtn}
               color="error"
               size="small"
-              sx={{ ml: 0.5 }}
             >
               <DeleteOutlineIcon />
             </IconButton>
@@ -186,32 +169,23 @@ export default function EditUserInfoPage() {
           startIcon={<AddIcon />}
           variant="outlined"
           onClick={addRow}
-          sx={{ alignSelf: "flex-start", mt: 0.5 }}
+          className={styles.addRowBtn}
         >
           행 추가
         </Button>
-      </Stack>
+      </div>
 
       {/* 하단 고정 버튼 */}
-      <Box
-        sx={{
-          position: "fixed",
-          left: 0, right: 0, bottom: 0,
-          bgcolor: "background.paper",
-          borderTop: "1px solid", borderColor: "divider",
-        }}
-      >
-        <Container maxWidth="sm">
-          <Stack direction="row" gap={1} py={1.5}>
-            <Button fullWidth variant="outlined" onClick={() => router.back()}>
-              취소
-            </Button>
-            <Button fullWidth variant="contained" onClick={onSave}>
-              저장
-            </Button>
-          </Stack>
+      <div className={styles.footer}>
+        <Container maxWidth="sm" className={styles.footerInner}>
+          <Button fullWidth variant="outlined" onClick={() => router.back()}>
+            취소
+          </Button>
+          <Button fullWidth variant="contained" onClick={onSave}>
+            저장
+          </Button>
         </Container>
-      </Box>
+      </div>
     </Container>
   );
 }

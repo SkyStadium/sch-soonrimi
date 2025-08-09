@@ -1,0 +1,10 @@
+.page { min-height: 100vh; background: var(--background); }
+.header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; background: var(--background);
+  border-bottom: 1px solid #eee;
+}
+.title { margin: 0; font-size: 20px; font-weight: 800; }
+.empty { display: grid; place-items: center; gap: 6px; height: calc(100vh - 70px); color: #888; text-align: center; padding: 0 16px; }
+.icon { font-size: 40px; }

@@ -1,7 +1,116 @@
-.chat-header {
+.page {
+  min-height: 100vh;
+  padding-bottom: 86px; /* 탭바 높이만큼 여백 */
+  background: var(--background);
+}
+
+/* 상단바 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--background);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #333;
+  padding: 10px 12px 6px;
+  border-bottom: 1px solid #eee;
 }
+.topLeft { display: flex; align-items: center; gap: 8px; }
+.title { margin: 0; font-size: 22px; font-weight: 800; }
+.topRight { display: flex; align-items: center; gap: 4px; }
+
+/* 카테고리 칩 */
+.chipsRow {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.chip {
+  border: 1px solid #d7d7d7;
+  background: white;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #333;
+  flex: 0 0 auto;
+}
+.chipActive {
+  background: #3a7afe;
+  border-color: #3a7afe;
+  color: #fff;
+}
+
+/* 리스트 */
+.list { padding: 8px 12px 12px; display: grid; gap: 12px; }
+.card {
+  position: relative;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 10px 12px 12px;
+}
+.cardMeta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.badge {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #fff;
+}
+.badge_대학 { background: #5165f6; }
+.badge_학과 { background: #f5a623; }
+.badge_학년 { background: #a25df7; }
+.badge_채용 { background: #2db171; }
+.badge_활동 { background: #2c98f0; }
+.badge_홍보 { background: #666; }
+.badge_전체 { background: #9aa0a6; }
+.metaText { color: #888; font-size: 12px; }
+
+.cardTitle { margin: 2px 0 6px; font-size: 18px; font-weight: 800; }
+.cardExcerpt {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;     /* 2줄 말줄임 */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 북마크 버튼 */
+.bookmarkBtn {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  padding: 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.bookmarkIcon { font-size: 22px; color: #c9a800; }
+
+/* 하단 탭바 */
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  height: 70px;
+  border-top: 1px solid #eee;
+  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.tab {
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  color: #666;
+  font-size: 12px;
+}
+.tabActive { color: #111; font-weight: 700; }
+.tabIcon { font-size: 22px; }
+.tabLabel { line-height: 1; }

@@ -1,0 +1,26 @@
+.page { min-height: 100vh; background: var(--background); }
+.header {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; background: var(--background);
+  border-bottom: 1px solid #eee;
+}
+.title { margin: 0; font-size: 20px; font-weight: 800; }
+
+.empty {
+  display: grid; place-items: center; gap: 6px;
+  height: calc(100vh - 70px);
+  color: #888;
+}
+.emptyIcon { font-size: 42px; color: #c9a800; }
+
+.list { padding: 12px; display: grid; gap: 12px; }
+.card {
+  background: #fff; border: 1px solid #eee; border-radius: 12px;
+  padding: 10px 12px 12px;
+}
+.rowTop { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.badge { background: #5165f6; color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 999px; }
+.meta { color: #888; font-size: 12px; }
+.cardTitle { margin: 2px 0 6px; font-size: 18px; font-weight: 800; }
+.cardExcerpt { margin: 0; color: #666; font-size: 14px; line-height: 1.4; }

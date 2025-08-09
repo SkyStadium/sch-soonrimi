@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-wrap: nowrap;     /* 줄바꿈 금지 */
+  flex-wrap: nowrap;       /* 줄바꿈 금지 */
 }
 
 /* 입력칸은 남은 공간 모두 차지 */
@@ -43,13 +43,18 @@
   min-width: 0;
 }
 
-/* 버튼은 줄바꿈 없이 고정 크기 */
+/* 버튼은 고정 크기 + 줄바꿈 금지 */
 .fileBtn {
-  flex: 0 0 auto;        /* 줄바꿈 방지 + 고정폭 */
-  white-space: nowrap;   /* 텍스트 줄바꿈 금지 */
-  height: 40px;          /* 한 줄 높이 고정 (필요시 36~44로 조절) */
-  padding: 0 16px;       /* 좌우 여백 */
-  line-height: 40px;     /* 수직 가운데 느낌 */
+  flex: 0 0 auto;          /* 줄어들지 않음 */
+  min-width: 104px;        /* 텍스트가 한 줄로 들어갈 최소 너비 */
+  height: 40px;            /* TextField size="small"과 맞춤(약 40px) */
+  padding: 0 16px;         /* 좌우 여백 */
+}
+
+/* ✅ 버튼 텍스트 완전 nowrap */
+.noWrap {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 /* 하단 고정 버튼 */
