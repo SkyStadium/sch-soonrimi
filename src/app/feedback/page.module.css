@@ -1,0 +1,66 @@
+/* 레이아웃 */
+.container {
+  padding: 16px 16px 88px;
+  min-height: 100vh;
+  background: var(--background);
+}
+
+/* 헤더 */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.headerTitle {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* 공통 필드 블록 */
+.fieldBlock {
+  margin-bottom: 16px;
+}
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+/* 파일 한 줄 레이아웃 */
+.fileRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: nowrap;     /* 줄바꿈 금지 */
+}
+
+/* 입력칸은 남은 공간 모두 차지 */
+.fileInput {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* 버튼은 줄바꿈 없이 고정 크기 */
+.fileBtn {
+  flex: 0 0 auto;        /* 줄바꿈 방지 + 고정폭 */
+  white-space: nowrap;   /* 텍스트 줄바꿈 금지 */
+  height: 40px;          /* 한 줄 높이 고정 (필요시 36~44로 조절) */
+  padding: 0 16px;       /* 좌우 여백 */
+  line-height: 40px;     /* 수직 가운데 느낌 */
+}
+
+/* 하단 고정 버튼 */
+.footer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: var(--background);
+  border-top: 1px solid #e0e0e0;
+}
+.footerInner {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+}
